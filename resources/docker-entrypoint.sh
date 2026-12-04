@@ -23,6 +23,13 @@ php artisan optimize:clear
 echo "Caching Laravel configuration..."
 php artisan config:cache
 
+# Fix SQLite database permissions when using SQLite
+if [ "$DB_CONNECTION" = "sqlite" ]; then
+    mkdir -p "$(dirname "$DB_DATABASE")"
+    touch "$DB_DATABASE"
+    chown www-data:www-data "$DB_DATABASE"
+fi
+
 echo "Running database migrations..."
 php artisan migrate --force
 

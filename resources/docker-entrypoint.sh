@@ -6,12 +6,14 @@ cd /var/www/html
 
 echo "Preparing CampusFind..."
 
+# Create Laravel storage directories
 mkdir -p storage/framework/cache
 mkdir -p storage/framework/sessions
 mkdir -p storage/framework/views
 mkdir -p storage/logs
 mkdir -p bootstrap/cache
 
+# Set permissions
 chown -R www-data:www-data storage bootstrap/cache
 
 echo "Creating storage link..."
@@ -23,16 +25,11 @@ php artisan optimize:clear
 echo "Caching Laravel configuration..."
 php artisan config:cache
 
-# Fix SQLite database permissions when using SQLite
-if [ "$DB_CONNECTION" = "sqlite" ]; then
-    mkdir -p "$(dirname "$DB_DATABASE")"
-    touch "$DB_DATABASE"
-    chown www-data:www-data "$DB_DATABASE"
-fi
-
 echo "Running database migrations..."
 php artisan migrate --force
 
-echo "Starting CampusFind web server..."
+echo "Seeding production categories..."
+php artisan db:seed --class=CategorySeeder --force
 
+echo "Starting CampusFind web server..."
 exec /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf

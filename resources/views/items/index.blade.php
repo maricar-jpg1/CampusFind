@@ -3,103 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Items | CampusFind</title>
+    <title>Lost and Found Items | CampusFind</title>
 
     <style>
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
         }
 
         body {
+            font-family: Arial, sans-serif;
             background: #f5f3ff;
             color: #333;
         }
 
-        header {
-            background: white;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-        }
-
-        header h1 {
-            color: #6554a4;
-        }
-
-        .header-links a {
-            color: #6554a4;
-            text-decoration: none;
-            margin-left: 18px;
-            font-weight: bold;
-        }
-
         .container {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 35px auto;
-            padding: 0 20px;
+            padding: 20px;
         }
 
-        .top-section {
+        .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
             gap: 15px;
             margin-bottom: 25px;
         }
 
-        .top-section h2 {
-            color: #51428c;
+        h1 {
+            color: #4c1d95;
             margin-bottom: 8px;
         }
 
-        .add-button {
-            background: #7564bd;
-            color: white;
-            text-decoration: none;
-            padding: 12px 18px;
+        .subtitle {
+            color: #777;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            padding: 10px 15px;
             border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
         }
 
-        .add-button:hover {
-            background: #5b4b9a;
+        .btn-primary {
+            background: #6d4aff;
+            color: white;
         }
 
-        .items-container {
+        .btn-back {
+            background: #ede9fe;
+            color: #5b21b6;
+        }
+
+        .btn-view {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .btn-edit {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .alert {
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .items-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 22px;
         }
 
         .item-card {
-            background: white;
-            padding: 22px;
+            border: 1px solid #eee;
             border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+            background: white;
+            transition: transform .2s;
         }
 
-        .item-card h3 {
-            color: #51428c;
-            margin-bottom: 12px;
+        .item-card:hover {
+            transform: translateY(-3px);
         }
 
-        .item-card p {
-            margin-bottom: 10px;
-            color: #666;
-            line-height: 1.5;
+        .item-image {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background: #ede9fe;
+            display: block;
         }
 
-        .type {
-            display: inline-block;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 12px;
+        .no-image {
+            height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ede9fe;
+            color: #7c3aed;
             font-weight: bold;
-            margin-bottom: 12px;
+        }
+
+        .item-content {
+            padding: 17px;
+        }
+
+        .item-title {
+            color: #4c1d95;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .item-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        .item-info {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.9;
+            margin-bottom: 13px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-right: 5px;
+            margin-bottom: 10px;
         }
 
         .lost {
@@ -109,40 +180,47 @@
 
         .found {
             background: #dcfce7;
-            color: #15803d;
+            color: #166534;
         }
 
         .status {
-            color: #6554a4;
-            font-weight: bold;
+            background: #ede9fe;
+            color: #5b21b6;
         }
 
-        .view-button {
-            display: inline-block;
-            margin-top: 10px;
-            background: #7564bd;
-            color: white;
-            padding: 9px 15px;
-            border-radius: 7px;
-            text-decoration: none;
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 12px;
         }
 
-        .empty {
-            background: white;
-            padding: 40px;
+        .card-actions form {
+            display: inline;
+        }
+
+        .empty-state {
             text-align: center;
-            border-radius: 12px;
+            padding: 45px 15px;
             color: #777;
         }
 
-        @media (max-width: 600px) {
-            .top-section {
-                flex-direction: column;
-                align-items: flex-start;
+        .pagination {
+            margin-top: 25px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 12px;
+                margin: 15px auto;
             }
 
-            header {
-                padding: 18px 20px;
+            .panel {
+                padding: 16px;
+            }
+
+            .header {
+                align-items: flex-start;
             }
         }
     </style>
@@ -150,78 +228,202 @@
 
 <body>
 
-<header>
-    <h1>CampusFind</h1>
-
-    <div class="header-links">
-        <a href="{{ route('dashboard') }}">Dashboard</a>
-        <a href="{{ route('claims.index') }}">My Claims</a>
-    </div>
-</header>
-
 <div class="container">
 
-    <div class="top-section">
+    <!-- HEADER -->
+    <div class="header">
         <div>
-            <h2>Lost and Found Items</h2>
-            <p>Browse items reported around your campus.</p>
+            <h1>Lost and Found Items</h1>
+            <p class="subtitle">
+                Browse reported lost and found items on CampusFind.
+            </p>
         </div>
 
-        <a href="{{ route('items.create') }}" class="add-button">
-            + Report an Item
-        </a>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="{{ route('dashboard') }}" class="btn btn-back">
+                Dashboard
+            </a>
+
+            <a href="{{ route('items.create') }}" class="btn btn-primary">
+                + Report an Item
+            </a>
+        </div>
     </div>
 
-    @if(isset($items) && $items->count() > 0)
 
-        <div class="items-container">
-
-            @foreach($items as $item)
-
-                <div class="item-card">
-
-                    <span class="type {{ $item->type === 'lost' ? 'lost' : 'found' }}">
-                        {{ strtoupper($item->type) }}
-                    </span>
-
-                    <h3>{{ $item->title }}</h3>
-
-                    <p>{{ $item->description }}</p>
-
-                    <p>
-                        <strong>Location:</strong>
-                        {{ $item->location }}
-                    </p>
-
-                    <p>
-                        <strong>Date Reported:</strong>
-                        {{ $item->date_reported }}
-                    </p>
-
-                    <p>
-                        <strong>Status:</strong>
-                        <span class="status">{{ ucfirst($item->status) }}</span>
-                    </p>
-
-                    <a href="{{ route('items.show', $item->id) }}" class="view-button">
-                        View Details
-                    </a>
-
-                </div>
-
-            @endforeach
-
+    <!-- SUCCESS MESSAGE -->
+    @if(session('success'))
+        <div class="alert success">
+            {{ session('success') }}
         </div>
-
-    @else
-
-        <div class="empty">
-            <h3>No Items Found</h3>
-            <p>There are currently no lost or found items reported.</p>
-            <p>You can report an item using the button above.</p>
-        </div>
-
     @endif
+
+
+    <!-- VALIDATION ERRORS -->
+    @if($errors->any())
+        <div class="alert error">
+            <strong>Please check the following errors:</strong>
+
+            <ul style="margin:10px 0 0 20px;">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+
+    <!-- ITEMS LIST -->
+    <div class="panel">
+
+        <h2 style="color:#4c1d95; margin-bottom:20px;">
+            Available Reports
+        </h2>
+
+        @if($items->isEmpty())
+
+            <div class="empty-state">
+                <h3>No Items Found</h3>
+                <p>There are currently no reported items.</p>
+
+                <br>
+
+                <a href="{{ route('items.create') }}"
+                   class="btn btn-primary">
+                    Report an Item
+                </a>
+            </div>
+
+        @else
+
+            <div class="items-grid">
+
+                @foreach($items as $item)
+
+                    <div class="item-card">
+
+                        <!-- ITEM IMAGE -->
+                        @if($item->image)
+                            <img
+                                src="{{ asset('storage/' . $item->image) }}"
+                                alt="{{ $item->title }}"
+                                class="item-image"
+                            >
+                        @else
+                            <div class="no-image">
+                                No Image Available
+                            </div>
+                        @endif
+
+
+                        <div class="item-content">
+
+                            <!-- ITEM TYPE -->
+                            <span class="badge {{ $item->type === 'lost' ? 'lost' : 'found' }}">
+                                {{ ucfirst($item->type) }}
+                            </span>
+
+                            <!-- ITEM STATUS -->
+                            <span class="badge status">
+                                {{ ucfirst($item->status) }}
+                            </span>
+
+
+                            <!-- TITLE -->
+                            <h3 class="item-title">
+                                {{ $item->title }}
+                            </h3>
+
+
+                            <!-- DESCRIPTION -->
+                            <p class="item-description">
+                                {{ \Illuminate\Support\Str::limit($item->description, 100) }}
+                            </p>
+
+
+                            <!-- ITEM DETAILS -->
+                            <div class="item-info">
+
+                                <div>
+                                    <strong>Category:</strong>
+                                    {{ $item->category?->name ?? 'Uncategorized' }}
+                                </div>
+
+                                <div>
+                                    <strong>Location:</strong>
+                                    {{ $item->location }}
+                                </div>
+
+                                <div>
+                                    <strong>Date Reported:</strong>
+                                    {{ $item->date_reported }}
+                                </div>
+
+                                <div>
+                                    <strong>Reported By:</strong>
+                                    {{ $item->user?->name ?? 'Unknown User' }}
+                                </div>
+
+                            </div>
+
+
+                            <!-- ACTION BUTTONS -->
+                            <div class="card-actions">
+
+                                <a
+                                    href="{{ route('items.show', $item) }}"
+                                    class="btn btn-view"
+                                >
+                                    View Details
+                                </a>
+
+
+                                @if(auth()->id() === $item->user_id || auth()->user()->role === 'admin')
+
+                                    <a
+                                        href="{{ route('items.edit', $item) }}"
+                                        class="btn btn-edit"
+                                    >
+                                        Edit
+                                    </a>
+
+                                    <form
+                                        action="{{ route('items.destroy', $item) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete this item?')"
+                                    >
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-delete"
+                                        >
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                @endif
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                @endforeach
+
+            </div>
+
+
+            <!-- PAGINATION -->
+            <div class="pagination">
+                {{ $items->links() }}
+            </div>
+
+        @endif
+
+    </div>
 
 </div>
 
